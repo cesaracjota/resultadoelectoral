@@ -2,8 +2,16 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { ShieldCheck, ArrowRight, User } from 'lucide-react';
 import './index.css';
 
-const API_URL_PARTICIPANTES = '/api-onpe/participantes?idEleccion=10&tipoFiltro=eleccion';
-const API_URL_TOTALES = '/api-onpe/totales?idEleccion=10&tipoFiltro=eleccion';
+const IS_PROD = import.meta.env.PROD;
+
+const API_URL_PARTICIPANTES = IS_PROD
+  ? '/api/onpe?endpoint=participantes&idEleccion=10&tipoFiltro=eleccion'
+  : '/api-onpe/participantes?idEleccion=10&tipoFiltro=eleccion';
+
+const API_URL_TOTALES = IS_PROD
+  ? '/api/onpe?endpoint=totales&idEleccion=10&tipoFiltro=eleccion'
+  : '/api-onpe/totales?idEleccion=10&tipoFiltro=eleccion';
+
 const POLLING_INTERVAL = 10_000;
 
 // Utilidades
